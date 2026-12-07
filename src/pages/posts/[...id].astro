@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { publishedPosts, url, fmtDate, readingTime } from '../../lib';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article>
+    <div class="meta">
+      <time datetime={post.data.pubDate.toISOString()}>{fmtDate(post.data.pubDate)}</time>
+      <span>· {readingTime(post.body)} min read</span>
+      <span class="cat">{post.data.category}</span>
+      {post.data.draft && <span class="draft">draft</span>}
+    </div>
+    <h1>{post.data.title}</h1>
+    <p class="lede">{post.data.description}</p>
+    <Content />
+    <p class="tags">{post.data.tags.map((t) => <a href={url(`tags/${t}/`)}>#{t}</a>)}</p>
+  </article>
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publishedPosts, url } from '../../lib';
+const posts = await publishedPosts();
+const counts = new Map<string, number>();
+for (const p of posts) for (const t of [p.data.category, ...p.data.tags]) counts.set(t, (counts.get(t) ?? 0) + 1);
+const tags = [...counts].sort((a, b) => b[1] - a[1]);
+---
+<Base title="Topics">
+  <h1>Topics</h1>
+  <ul class="taglist">{tags.map(([t, n]) => <li><a href={url(`tags/${t}/`)}>#{t}</a> <span>{n}</span></li>)}</ul>
+</Base>

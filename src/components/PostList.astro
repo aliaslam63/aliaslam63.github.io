@@ -1,0 +1,17 @@
+---
+import { url, fmtDate } from '../lib';
+const { posts } = Astro.props;
+---
+<ul class="posts">
+  {posts.map((p) => (
+    <li>
+      <div class="meta">
+        <time datetime={p.data.pubDate.toISOString()}>{fmtDate(p.data.pubDate)}</time>
+        <span class="cat">{p.data.category}</span>
+        {p.data.draft && <span class="draft">draft</span>}
+      </div>
+      <a class="title" href={url(`posts/${p.id}/`)}>{p.data.title}</a>
+      <p>{p.data.description}</p>
+    </li>
+  ))}
+</ul>

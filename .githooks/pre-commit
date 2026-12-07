@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs the full leak check (generic + private deny-list) before every commit.
+exec node scripts/leak-check.mjs

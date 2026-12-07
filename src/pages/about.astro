@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../../site.config.mjs';
+---
+<Base title="About">
+  <h1>About</h1>
+  <p>I'm {SITE.author}. I work on a multi-tenant SaaS platform: releases, production incidents,
+  performance and the occasional data repair.</p>
+  <p>Each post here is one real problem from that work, written up so it's useful to someone
+  who hits the same thing: the symptom, how it was narrowed down, the root cause, the fix,
+  and what to check next time. Names, customers and internal details are removed; the
+  engineering is not.</p>
+</Base>

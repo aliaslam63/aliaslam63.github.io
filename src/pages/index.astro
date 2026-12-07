@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { publishedPosts } from '../lib';
+import { SITE } from '../../site.config.mjs';
+const posts = await publishedPosts();
+---
+<Base>
+  <section class="intro">
+    <h1>{SITE.title}</h1>
+    <p>{SITE.tagline}</p>
+  </section>
+  {posts.length ? <PostList posts={posts} /> : <p class="empty">First post coming soon.</p>}
+</Base>
